@@ -146,7 +146,7 @@ footer{color:var(--mute);font-size:14px}
 <section class="band" style="padding-top:0"><div class="wrap">
  <h2>לפי סעיף, לשלושתכם</h2>
  <ol class="rows" id="rows"></ol>
- <p style="color:var(--mute);font-size:14px;margin-top:16px"><span class="tag ok">מהאתר</span> המחיר הבסיסי שמופיע באתר. <span class="tag est">הערכה</span> סדר גודל שלא נבדק. הפס מראה את הטווח מהזול ליקר.</p>
+ <p style="color:var(--mute);font-size:14px;margin-top:16px"><span class="tag ok">מאתר החברה</span> מחיר שנקרא באתר של החברה עצמה. <span class="tag est">הערכה</span> סדר גודל שלא נבדק. הפס מראה את הטווח מהזול ליקר.</p>
  <h2 style="margin-top:32px">עוד לא בחשבון</h2>
  <ul>
   <li>ביטוח לוואן, צמיגי חורף (מותקנים אוטומטית עד אפריל, בתוספת) וכרטיס ETC לכבישי האגרה. צריך לבקש מחיר מחברת ההשכרה.</li>
@@ -223,7 +223,7 @@ const items=[
  ["אוכל, 33 יום","¥4,000–6,000 לאדם ליום, הרבה מהמכולות",396000,594000,"est"],
  ["אגרות כבישים","בערך 3,000 ק\"מ בכבישים מהירים",70000,100000,"est"],
  ["דלק","בערך 3,000 ק\"מ",50000,75000,"est"],
- ["מעבורת לילה עם הוואן","מיאזאקי → קובה, ואן ושלושה נוסעים",40000,80000,"est"],
+ ["מעבורת לילה עם הוואן","ואן ושלושה נוסעים, דרגה זולה. Hankyu משין-מוג'י ¥55,110–80,630, Sunflower מבפו/אויטה מ-¥73,830",55110,94630,"ok"],
  ["חניונים ללילה","תחנות דרך בחינם, או חניוני קמפרים בתשלום",0,96000,"est"],
  ["אונסנים ומקלחות","בערך ¥500–1,000 לאדם ליום בוואן",36000,72000,"est"],
  ["חנייה בערים","אוסקה, קיוטו, פוקואוקה",16000,30000,"est"],
@@ -237,7 +237,7 @@ const draw=()=>{const fx=parseFloat(fxEl.value)||0;
  const r=n=>nf(Math.round(n/100)*100);
  document.getElementById('pp').textContent=`₪${r(lo*fx/3)}–${r(hi*fx/3)}`;
  
- document.getElementById('rows').innerHTML=items.map(x=>`<li><span class="nm">${x[0]}<span class="tag ${x[4]}">${x[4]==='ok'?'מהאתר':'הערכה'}</span><small>${x[1]}</small></span><span class="tr"><i style="inset-inline-start:${x[2]/max*100}%;width:${Math.max((x[3]-x[2])/max*100,1.5)}%"></i></span><span class="v">₪${nf(x[2]*fx)}–${nf(x[3]*fx)}</span></li>`).join('');
+ document.getElementById('rows').innerHTML=items.map(x=>`<li><span class="nm">${x[0]}<span class="tag ${x[4]}">${x[4]==='ok'?'מאתר החברה':'הערכה'}</span><small>${x[1]}</small></span><span class="tr"><i style="inset-inline-start:${x[2]/max*100}%;width:${Math.max((x[3]-x[2])/max*100,1.5)}%"></i></span><span class="v">₪${nf(x[2]*fx)}–${nf(x[3]*fx)}</span></li>`).join('');
  try{localStorage.setItem('jp-fx',fxEl.value)}catch(e){}};
 try{const s=localStorage.getItem('jp-fx');if(s)fxEl.value=s}catch(e){}
 fxEl.addEventListener('input',draw);draw();
