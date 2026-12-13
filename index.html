@@ -4,33 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>טיול יפן בוואן</title>
-<meta name="claude:search" content="אתר תכנון לטיול של חודש ביפן: מפה סכמטית של לולאת ואן מטוקיו דרך פוג'י, קנסאי וקיושו, חזרה במעבורת ודרך האלפים. ציר ימים עם לילות בכל יעד, ועמוד נפרד של הערכת תקציב לאדם עם שער מטבע שאפשר לשנות.">
+<meta name="claude:search" content="אתר תכנון לטיול של חודש ביפן: פתיחה עם המילה קוניצ'יווה ביפנית ועלי סאקורה נושרים, ואחריה מפה סכמטית של לולאת ואן מטוקיו דרך פוג'י, קנסאי וקיושו, חזרה במעבורת ודרך האלפים. ציר ימים עם לילות בכל יעד, ועמוד נפרד של הערכת תקציב לאדם עם שער מטבע שאפשר לשנות.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600&family=Frank+Ruhl+Libre:wght@500;700&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#101418);--ink:light-dark(#14181d,#eef1f4);--mute:light-dark(#5b636c,#9aa4ae);
---sea:light-dark(#dbe8f2,#16222d);--land:light-dark(#f4f1ea,#232a31);--coast:light-dark(#b9c4cc,#3a4651);
---ind:light-dark(#1f3a5f,#8fb3dc);--ver:light-dark(#d23c26,#ff7a63);--fer:light-dark(#2b8bb5,#5cc0ea);
---line:light-dark(#e3e6ea,#2a323a);--panel:light-dark(#f6f7f9,#171d22)}
+--bg:light-dark(#ffffff,#1a1216);--ink:light-dark(#2b2226,#f6eef1);--mute:light-dark(#7a6870,#b9a5ad);
+--sea:light-dark(#fcf0f3,#24181d);--land:light-dark(#ffffff,#2e2126);--coast:light-dark(#efc3d0,#5a3a46);
+--ind:light-dark(#b8466f,#f29bb8);--ver:light-dark(#2b2226,#f6eef1);--fer:light-dark(#7fb2cf,#8cc4e2);
+--line:light-dark(#f6dde5,#3a2a31);--panel:light-dark(#fdf3f6,#241a1f);--pet:#f6b8c9;--pet2:#fbd7e1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Rubik,Heebo,Arial,sans-serif;line-height:1.05;margin:0}
+h1,h2,h3{font-family:"Frank Ruhl Libre",Heebo,Georgia,serif;line-height:1.05;margin:0}
 h1{font-size:clamp(32px,5vw,52px)}
 h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
 .band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
 .wrap{max-width:1240px;margin-inline:auto}
-nav{position:sticky;top:0;z-index:5;background:var(--ind);color:#fff;display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);flex-wrap:wrap}
-nav b{font-family:Rubik,sans-serif;margin-inline-end:auto;font-size:18px}
-nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
-nav a[aria-current=page]{background:#fff;color:#1f3a5f;font-weight:600}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:"Frank Ruhl Libre",Georgia,serif;margin-inline-end:auto;font-size:18px}
+nav a{color:var(--ink);text-decoration:none;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:var(--ind);color:#fff;font-weight:600}
 nav a:focus-visible,button:focus-visible,input:focus-visible,li:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
 .head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
 .facts{display:flex;gap:24px;flex-wrap:wrap}
 .facts div{font-size:14px;color:var(--mute)}
-.facts strong{display:block;font:700 28px/1.1 Rubik,sans-serif;color:var(--ink)}
+.facts strong{display:block;font:700 28px/1.1 "Frank Ruhl Libre",Georgia,serif;color:var(--ink)}
 .grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
 @media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
 .map{background:var(--sea);border-radius:16px;overflow:hidden;position:relative}
@@ -44,16 +44,16 @@ ol{list-style:none;margin:0;padding:0}
 .days li:hover,.days li.on{background:var(--panel)}
 .days .d{font-size:14px;color:var(--mute);direction:ltr;text-align:end}
 .days .p{font-weight:600}
-.days .n{font:700 15px Rubik,sans-serif;color:var(--c)}
+.days .n{font:700 15px "Frank Ruhl Libre",Georgia,serif;color:var(--c)}
 .days .t{grid-column:2/4;font-size:14px;color:var(--mute)}
 .seg{font:600 14px Heebo,sans-serif;color:var(--c);padding:16px 12px 4px}
 .bar{display:flex;height:28px;border-radius:8px;overflow:hidden;margin-top:16px}
-.bar div{background:var(--c);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.bar div{background:var(--c);color:var(--bg);font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
 .cut{background:var(--panel)}
 .cut ul{margin:8px 0 0;padding-inline-start:20px}
 /* budget */
 .big{display:flex;gap:32px;flex-wrap:wrap;align-items:end}
-.big strong{font:700 clamp(40px,7vw,72px)/1 Rubik,sans-serif;color:var(--ind)}
+.big strong{font:700 clamp(40px,7vw,72px)/1 "Frank Ruhl Libre",Georgia,serif;color:var(--ind)}
 .big span{display:block;color:var(--mute);font-size:15px}
 #pp,#tot{display:block;direction:ltr;unicode-bidi:isolate;text-align:right}
 .rate{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
@@ -63,11 +63,27 @@ ol{list-style:none;margin:0;padding:0}
 .rows .nm small{display:block;font-weight:400;color:var(--mute);font-size:14px}
 .rows .tr{height:14px;background:var(--panel);border-radius:7px;position:relative}
 .rows .tr i{position:absolute;top:0;bottom:0;background:var(--ind);border-radius:7px;opacity:.85}
-.rows .v{text-align:left;font:600 15px Rubik,sans-serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.rows .v{text-align:left;font:600 15px "Frank Ruhl Libre",Georgia,serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
 .tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle;font-weight:600}
-.tag.ok{background:light-dark(#e3eefa,#1d3247);color:var(--ind)}
-.tag.est{background:light-dark(#fdeae6,#3b1f1a);color:var(--ver)}
+.tag.ok{background:var(--panel);color:var(--ind)}
+.tag.est{background:light-dark(#f2eef0,#33292d);color:var(--mute)}
 @media(max-width:600px){.rows li{grid-template-columns:minmax(0,1fr) 9.5em}.rows .tr{grid-column:1/3;grid-row:2}}
+.hero{position:relative;overflow:hidden;min-height:min(78vh,640px);display:grid;place-items:center;text-align:center;background:radial-gradient(120% 90% at 50% 40%,var(--bg) 0 45%,var(--sea) 100%)}
+.hero .jp{font:600 clamp(64px,14vw,150px)/1 "Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;color:var(--ind);margin:0;letter-spacing:.04em;direction:ltr}
+.hero .jp span{display:inline-block}
+.hero .he{font:500 clamp(28px,5vw,44px)/1.1 "Frank Ruhl Libre",Georgia,serif;color:var(--ink);margin-top:18px}
+.hero .sub{color:var(--mute);margin-top:14px;font-size:16px}
+.hero .go{display:inline-flex;align-items:center;min-height:44px;margin-top:26px;padding:0 22px;border-radius:999px;background:var(--ind);color:#fff;text-decoration:none;font-weight:600}
+.pet{position:absolute;top:-30px;width:14px;height:11px;background:var(--pet);border-radius:80% 0 80% 0;pointer-events:none;opacity:.9}
+.pet:nth-child(even){background:var(--pet2);width:10px;height:8px}
+.branch{position:absolute;inset-inline-end:-20px;top:-10px;width:min(46vw,420px);opacity:.9;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){
+.hero .jp span{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.hero .he{animation:up .9s .75s both}.hero .sub,.hero .go{animation:up .9s 1s both}
+.pet{animation:fall linear infinite}
+@keyframes up{from{opacity:0;transform:translateY(18px)}}
+@keyframes fall{0%{transform:translate(0,0) rotate(0)}100%{transform:translate(-120px,110vh) rotate(540deg)}}}
+@media(prefers-reduced-motion:reduce){.pet{display:none}}
 footer{color:var(--mute);font-size:14px}
 [hidden]{display:none!important}
 @media(prefers-reduced-motion:no-preference){.days li{transition:background .15s}}
@@ -77,7 +93,17 @@ footer{color:var(--mute);font-size:14px}
 <nav aria-label="עמודים"><b>יפן · מרץ 2027</b><a href="#route" id="nav-route">המסלול</a><a href="#budget" id="nav-budget">תקציב</a></nav>
 
 <main id="route">
-<section class="band"><div class="wrap">
+<section class="hero" aria-label="פתיחה">
+ <div id="petals" aria-hidden="true"></div>
+ <svg class="branch" viewBox="0 0 400 260" aria-hidden="true"><path d="M400 20 C320 40 260 70 200 120 S110 190 40 210" fill="none" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" opacity=".75"/><path d="M260 78 C250 40 230 25 205 18" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity=".75"/><path d="M150 160 C160 200 150 230 128 250" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity=".75"/><g id="blooms"></g></svg>
+ <div>
+  <p class="jp" lang="ja"><span style="animation-delay:0.00s">こ</span><span style="animation-delay:0.12s">ん</span><span style="animation-delay:0.24s">に</span><span style="animation-delay:0.36s">ち</span><span style="animation-delay:0.48s">は</span></p>
+  <p class="he">שלום</p>
+  <p class="sub">שלושה חברים, ואן אחד, 33 לילות ביפן, מ-2 במרץ עד 4 באפריל 2027</p>
+  <a class="go" href="#plan">למסלול</a>
+ </div>
+</section>
+<section class="band" id="plan"><div class="wrap">
  <div class="head">
   <div><h1>לולאה אחת בוואן, משינגאווה ובחזרה</h1>
   <p style="color:var(--mute);margin:10px 0 0">הלוך בדרום עד קיושו, חזרה במעבורת לילה ודרך האלפים. טיוטה 2.</p></div>
@@ -172,7 +198,7 @@ const legs=[
  [C.fer,'10 8',['miy','kob']],
  [C.ret,'',['kob','kyo','kan','shr','nak','mat','shi']]];
 const used=['shi','kaw','nar','osa','hir','fuk','yuf','miy','kob','kyo','kan','shr','nak','mat'];
-const lblSide={osa:'s',kob:'e',nar:'w',kyo:'n',yuf:'e',hir:'n',shr:'e',kan:'n',nak:'s',mat:'w',kaw:'s',shi:'w',fuk:'n',miy:'e'};
+const lblSide={osa:'s',kob:'e',nar:'w',kyo:'n',yuf:'e',hir:'n',shr:'e',kan:'n',nak:'e',mat:'w',kaw:'n',shi:'w',fuk:'n',miy:'e'};
 let svg=`<g fill="var(--land)" stroke="var(--coast)" stroke-width="1.5"><polygon points="${poly(honshu)}"/><polygon points="${poly(kyushu)}"/><polygon points="${poly(shikoku)}"/></g>`;
 svg+=legs.map(l=>`<path d="${path(l[2])}" fill="none" stroke="${l[0]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" ${l[1]?`stroke-dasharray="${l[1]}"`:''}/>`).join('');
 svg+=used.map(id=>{const [x,y]=P(stops[id][1],stops[id][2]);const s=lblSide[id]||'e';
@@ -215,9 +241,14 @@ const draw=()=>{const fx=parseFloat(fxEl.value)||0;
 try{const s=localStorage.getItem('jp-fx');if(s)fxEl.value=s}catch(e){}
 fxEl.addEventListener('input',draw);draw();
 
-const route=()=>{const b=location.hash==='#budget';document.getElementById('route').hidden=b;document.getElementById('budget').hidden=!b;
- document.getElementById('nav-route').setAttribute('aria-current',b?'false':'page');document.getElementById('nav-budget').setAttribute('aria-current',b?'page':'false');window.scrollTo(0,0)};
+const route=()=>{const b=location.hash==='#budget';if(location.hash==='#plan'&&!document.getElementById('route').hidden)return;document.getElementById('route').hidden=b;document.getElementById('budget').hidden=!b;
+ document.getElementById('nav-route').setAttribute('aria-current',b?'false':'page');document.getElementById('nav-budget').setAttribute('aria-current',b?'page':'false');if(location.hash!=='#plan')window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
+const pe=document.getElementById('petals');
+pe.innerHTML=Array.from({length:18},(_,i)=>`<i class="pet" style="left:${(i*53)%100}%;animation-duration:${9+(i*7)%8}s;animation-delay:-${(i*13)%11}s"></i>`).join('');
+const bl=[[205,18],[260,78],[300,52],[200,120],[150,160],[128,250],[90,198],[340,36],[235,98]];
+const flower=(x,y,r)=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(a=>`<ellipse rx="${r*.55}" ry="${r}" transform="rotate(${a}) translate(0 ${-r*.8})" fill="var(--pet)"/>`).join('')}<circle r="${r*.35}" fill="var(--ind)"/></g>`;
+document.getElementById('blooms').innerHTML=bl.map((p,i)=>flower(p[0],p[1],9+(i%3)*3)).join('');
 }
 </script>
 </body>
