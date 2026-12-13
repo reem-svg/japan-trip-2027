@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טיול יפן בוואן</title>
+<meta name="claude:search" content="אתר תכנון לטיול של חודש ביפן: מפה סכמטית של לולאת ואן מטוקיו דרך פוג'י, קנסאי וקיושו, חזרה במעבורת ודרך האלפים. ציר ימים עם לילות בכל יעד, ועמוד נפרד של הערכת תקציב לאדם עם שער מטבע שאפשר לשנות.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#101418);--ink:light-dark(#14181d,#eef1f4);--mute:light-dark(#5b636c,#9aa4ae);
+--sea:light-dark(#dbe8f2,#16222d);--land:light-dark(#f4f1ea,#232a31);--coast:light-dark(#b9c4cc,#3a4651);
+--ind:light-dark(#1f3a5f,#8fb3dc);--ver:light-dark(#d23c26,#ff7a63);--fer:light-dark(#2b8bb5,#5cc0ea);
+--line:light-dark(#e3e6ea,#2a323a);--panel:light-dark(#f6f7f9,#171d22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rubik,Heebo,Arial,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:12px}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+nav{position:sticky;top:0;z-index:5;background:var(--ind);color:#fff;display:flex;gap:4px;align-items:center;padding:8px max(5vw,16px);flex-wrap:wrap}
+nav b{font-family:Rubik,sans-serif;margin-inline-end:auto;font-size:18px}
+nav a{color:#fff;text-decoration:none;padding:10px 16px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a[aria-current=page]{background:#fff;color:#1f3a5f;font-weight:600}
+nav a:focus-visible,button:focus-visible,input:focus-visible,li:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+.head{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;margin-bottom:20px}
+.facts{display:flex;gap:24px;flex-wrap:wrap}
+.facts div{font-size:14px;color:var(--mute)}
+.facts strong{display:block;font:700 28px/1.1 Rubik,sans-serif;color:var(--ink)}
+.grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
+.map{background:var(--sea);border-radius:16px;overflow:hidden;position:relative}
+.map svg{display:block;width:100%;height:auto;direction:ltr}
+.map .note{position:absolute;inset-inline-start:12px;bottom:10px;font-size:13px;color:var(--mute)}
+.key{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;margin-top:10px;color:var(--mute)}
+.key span::before{content:"";display:inline-block;width:22px;height:0;border-top:4px solid var(--c);vertical-align:middle;margin-inline-end:6px}
+.key .f::before{border-top-style:dashed}
+ol{list-style:none;margin:0;padding:0}
+.days li{display:grid;grid-template-columns:4.8em minmax(0,1fr) auto;gap:4px 12px;padding:10px 12px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px;align-items:baseline}
+.days li:hover,.days li.on{background:var(--panel)}
+.days .d{font-size:14px;color:var(--mute);direction:ltr;text-align:end}
+.days .p{font-weight:600}
+.days .n{font:700 15px Rubik,sans-serif;color:var(--c)}
+.days .t{grid-column:2/4;font-size:14px;color:var(--mute)}
+.seg{font:600 14px Heebo,sans-serif;color:var(--c);padding:16px 12px 4px}
+.bar{display:flex;height:28px;border-radius:8px;overflow:hidden;margin-top:16px}
+.bar div{background:var(--c);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+.cut{background:var(--panel)}
+.cut ul{margin:8px 0 0;padding-inline-start:20px}
+/* budget */
+.big{display:flex;gap:32px;flex-wrap:wrap;align-items:end}
+.big strong{font:700 clamp(40px,7vw,72px)/1 Rubik,sans-serif;color:var(--ind)}
+.big span{display:block;color:var(--mute);font-size:15px}
+#pp,#tot{display:block;direction:ltr;unicode-bidi:isolate;text-align:right}
+.rate{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.rate input{font:16px Heebo,sans-serif;width:7em;padding:10px;border:1px solid var(--coast);border-radius:8px;background:var(--bg);color:var(--ink);direction:ltr}
+.rows li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 9.5em;gap:4px 16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.rows .nm{font-weight:600}
+.rows .nm small{display:block;font-weight:400;color:var(--mute);font-size:14px}
+.rows .tr{height:14px;background:var(--panel);border-radius:7px;position:relative}
+.rows .tr i{position:absolute;top:0;bottom:0;background:var(--ind);border-radius:7px;opacity:.85}
+.rows .v{text-align:left;font:600 15px Rubik,sans-serif;direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tag{display:inline-block;font-size:13px;padding:1px 8px;border-radius:999px;margin-inline-start:6px;vertical-align:middle;font-weight:600}
+.tag.ok{background:light-dark(#e3eefa,#1d3247);color:var(--ind)}
+.tag.est{background:light-dark(#fdeae6,#3b1f1a);color:var(--ver)}
+@media(max-width:600px){.rows li{grid-template-columns:minmax(0,1fr) 9.5em}.rows .tr{grid-column:1/3;grid-row:2}}
+footer{color:var(--mute);font-size:14px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.days li{transition:background .15s}}
+</style>
+</head>
+<body>
+<nav aria-label="עמודים"><b>יפן · מרץ 2027</b><a href="#route" id="nav-route">המסלול</a><a href="#budget" id="nav-budget">תקציב</a></nav>
+
+<main id="route">
+<section class="band"><div class="wrap">
+ <div class="head">
+  <div><h1>לולאה אחת בוואן, משינגאווה ובחזרה</h1>
+  <p style="color:var(--mute);margin:10px 0 0">הלוך בדרום עד קיושו, חזרה במעבורת לילה ודרך האלפים. טיוטה 2.</p></div>
+  <div class="facts">
+   <div><strong>33</strong>לילות</div>
+   <div><strong>24</strong>לילות בוואן</div>
+   <div><strong>3</strong>חברים</div>
+  </div>
+ </div>
+ <div class="grid">
+  <div>
+   <div class="map"><svg id="map" viewBox="0 0 1000 760" role="img" aria-label="מפה סכמטית של המסלול ביפן"></svg><span class="note">מפה סכמטית, לא בקנה מידה מדויק</span></div>
+   <div class="key"><span style="--c:var(--ind)">הלוך</span><span class="f" style="--c:var(--fer)">מעבורת</span><span style="--c:var(--ver)">חזור</span></div>
+   <div class="bar" id="bar" aria-hidden="true"></div>
+  </div>
+  <ol class="days" id="days"></ol>
+ </div>
+</div></section>
+<section class="band cut"><div class="wrap">
+ <h2>מה ירד, ומה אפשר להוריד</h2>
+ <ul>
+  <li><strong>קמיקוצ'י</strong> נשארה בחוץ: היא סגורה עד אמצע אפריל, ואתם ממריאים ב-4.4.</li>
+  <li><strong>טאקאיאמה</strong> בדיוק על הדרך בין שיראקאווה-גו לנאקאטסוגאווה, וכדאי לשקול להוסיף לה לילה.</li>
+  <li>אם זה עמוס מדי: <strong>מיאזאקי</strong> היא הרחוקה ביותר, ובלעדיה חוסכים 2–3 ימים. את נארה אפשר לעשות כטיול יום מאוסקה.</li>
+  <li>החזרה בשינגאווה מתוכננת ל-2.4. היומיים לפני כן הם רזרבה.</li>
+ </ul>
+</div></section>
+</main>
+
+<main id="budget" hidden>
+<section class="band"><div class="wrap">
+ <h1>כמה זה יעלה לכל אחד</h1>
+ <p style="color:var(--mute);margin:10px 0 24px">הערכה גסה לכל הטיול חוץ מהטיסות, מחולקת לשלושה. רק מחיר הוואן נלקח מאתר ההשכרה. כל השאר הם סדרי גודל שעוד צריך לבדוק.</p>
+ <div class="big">
+  <div><span>לאדם, בערך</span><strong id="pp"></strong></div>
+  <div><span>לשלושתכם, בערך</span><strong id="tot" style="font-size:clamp(28px,4vw,40px);color:var(--ink)"></strong></div>
+ </div>
+ <div class="rate"><label for="fx">שער: ₪ לכל 1 ין</label><input id="fx" type="number" step="0.001" min="0" value="0.024"><span style="color:var(--mute);font-size:14px">בערך, תעדכן לפי השער ביום ההמרה</span></div>
+</div></section>
+<section class="band" style="padding-top:0"><div class="wrap">
+ <h2>לפי סעיף, לשלושתכם</h2>
+ <ol class="rows" id="rows"></ol>
+ <p style="color:var(--mute);font-size:14px;margin-top:16px"><span class="tag ok">מהאתר</span> המחיר הבסיסי שמופיע באתר. <span class="tag est">הערכה</span> סדר גודל שלא נבדק. הפס מראה את הטווח מהזול ליקר.</p>
+ <h2 style="margin-top:32px">עוד לא בחשבון</h2>
+ <ul>
+  <li>ביטוח לוואן, צמיגי חורף (מותקנים אוטומטית עד אפריל, בתוספת) וכרטיס ETC לכבישי האגרה. צריך לבקש מחיר מחברת ההשכרה.</li>
+  <li>ביטול הזמנה של הוואן: 30% מהמחיר לא חוזרים מהרגע שההזמנה מאושרת.</li>
+  <li>טיסות וביטוח נסיעות.</li>
+ </ul>
+</div></section>
+</main>
+
+<footer class="band" style="padding-top:0"><div class="wrap">טיוטה מ-13.12.2026. המחירים נכונים לזמן הבדיקה ועוד ישתנו.</div></footer>
+
+<script>
+{
+const stops={
+ tok:["טוקיו",139.69,35.69],shi:["שינגאווה",139.74,35.62],kaw:["קוואגוצ'יקו",138.76,35.50],nar:["נארה",135.80,34.68],osa:["אוסקה",135.50,34.69],
+ hir:["הירושימה",132.46,34.39],fuk:["פוקואוקה",130.40,33.59],yuf:["יופואין + בפו",131.43,33.27],miy:["מיאזאקי",131.42,31.91],
+ kob:["קובה",135.19,34.69],kyo:["קיוטו",135.77,35.01],kan:["קנאזאווה",136.65,36.56],shr:["שיראקאווה-גו",136.91,36.26],
+ nak:["נאקאטסוגאווה",137.50,35.49],mat:["מצומוטו",137.97,36.24]};
+const C={tok:"var(--mute)",out:"var(--ind)",fer:"var(--fer)",ret:"var(--ver)"};
+const days=[
+ ["tok","2.3–9.3","טוקיו",7,"נחיתה בנריטה ושבוע בעיר"],
+ ["out","9.3–11.3","קוואגוצ'יקו / פוג'י",2,"איסוף הוואן בשינגאווה. במרץ השמיים צלולים וההר נראה טוב",'kaw'],
+ ["out","11.3–12.3","נארה",1,"בערך 5 שעות נסיעה",'nar'],
+ ["out","12.3–14.3","אוסקה",2,"הוואן נשאר מחוץ לעיר, ונוסעים לעיר ברכבת",'osa'],
+ ["out","14.3–15.3","הירושימה",1,"עצירת לילה ביום נסיעה ארוך",'hir'],
+ ["out","15.3–17.3","פוקואוקה",2,"",'fuk'],
+ ["out","17.3–19.3","יופואין + בפו",2,"עיירות אונסנים",'yuf'],
+ ["out","19.3–21.3","מיאזאקי",2,"אפשר לעבור בדרך בטאקאצ'יהו",'miy'],
+ ["fer","21.3–22.3","מעבורת לילה לקובה",1,"עם הוואן על הסיפון. מחיר ושעות: לבדוק",'kob'],
+ ["ret","22.3–25.3","קיוטו",3,"תחילת פריחת הדובדבנים",'kyo'],
+ ["ret","25.3–27.3","קנאזאווה",2,"",'kan'],
+ ["ret","27.3–28.3","שיראקאווה-גו",1,"כדאי לשקול להוסיף את טאקאיאמה, שנמצאת בדרך",'shr'],
+ ["ret","28.3–29.3","נאקאטסוגאווה",1,"מגומה–צומאגו",'nak'],
+ ["ret","29.3–31.3","מצומוטו",2,"",'mat'],
+ ["ret","31.3–2.4","רזרבה",2,"גשם, עייפות, או מקום שלא רוצים לעזוב. ב-2.4 מחזירים את הוואן",'shi'],
+ ["tok","2.4–4.4","טוקיו / ליד נריטה",2,"המראה ב-4.4"]];
+const seg={tok:"טוקיו",out:"הלוך בוואן",fer:"מעבורת",ret:"חזור בוואן"};
+
+const honshu=[[141.4,41.4],[141.5,40.5],[142,39.5],[141.6,38.3],[141,37.8],[141,36.9],[140.6,36],[140.9,35.7],[140.4,35.2],[139.8,34.9],[139.8,35.4],[139.6,35.2],[139.1,35.1],[138.9,34.6],[138.7,35],[138.4,34.6],[137.3,34.6],[136.9,34.7],[136.9,34.3],[136.2,33.9],[135.8,33.5],[135.1,33.9],[135.2,34.6],[134.4,34.7],[133.5,34.5],[132.4,34.3],[131.9,33.95],[131,33.95],[131,34.4],[131.8,34.7],[132.6,35.4],[133.3,35.55],[134.4,35.6],[135.3,35.6],[135.8,35.7],[136,36],[136.4,36.4],[136.7,37],[136.8,37.4],[137.3,37.4],[136.9,36.8],[137.4,36.8],[138.2,37.1],[138.6,37.6],[139.4,38.2],[139.9,39],[139.9,39.9],[140,40.7],[140.6,41.2]];
+const kyushu=[[130.9,33.95],[131.5,33.6],[131.7,33.2],[131.9,32.8],[131.5,32.3],[131.4,31.5],[131.1,31],[130.7,31],[130.6,31.4],[130.2,31.3],[130.2,31.9],[130.6,32.6],[130.2,32.8],[129.8,32.7],[129.6,33.2],[129.9,33.5],[130.4,33.6]];
+const shikoku=[[132.5,33.9],[133.5,34.1],[134.2,34.3],[134.6,34.2],[134.6,33.8],[134.2,33.4],[133.3,33.4],[132.9,32.8],[132.5,33],[132.4,33.4],[132,33.4]];
+const L0=129.2,L1=141.2,T=38.4,B=30.7,W=1000,H=760;
+const kx=W/((L1-L0)*0.82),ky=H/(T-B),k=Math.min(kx,ky);
+const P=(lo,la)=>[((L1-lo)*0.82*k).toFixed(1)*-1+W, ((T-la)*k).toFixed(1)*1];
+const poly=a=>a.map(p=>P(p[0],p[1]).join(',')).join(' ');
+const path=ids=>ids.map((id,i)=>(i?'L':'M')+P(stops[id][1],stops[id][2]).join(',')).join(' ');
+const legs=[
+ [C.out,'',['shi','kaw','nar','osa','hir','fuk','yuf','miy']],
+ [C.fer,'10 8',['miy','kob']],
+ [C.ret,'',['kob','kyo','kan','shr','nak','mat','shi']]];
+const used=['shi','kaw','nar','osa','hir','fuk','yuf','miy','kob','kyo','kan','shr','nak','mat'];
+const lblSide={osa:'s',kob:'e',nar:'w',kyo:'n',yuf:'e',hir:'n',shr:'e',kan:'n',nak:'s',mat:'w',kaw:'s',shi:'w',fuk:'n',miy:'e'};
+let svg=`<g fill="var(--land)" stroke="var(--coast)" stroke-width="1.5"><polygon points="${poly(honshu)}"/><polygon points="${poly(kyushu)}"/><polygon points="${poly(shikoku)}"/></g>`;
+svg+=legs.map(l=>`<path d="${path(l[2])}" fill="none" stroke="${l[0]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" ${l[1]?`stroke-dasharray="${l[1]}"`:''}/>`).join('');
+svg+=used.map(id=>{const [x,y]=P(stops[id][1],stops[id][2]);const s=lblSide[id]||'e';
+ const dx={e:-12,w:12,n:0,s:0}[s],dy={e:5,w:5,n:-14,s:24}[s],an={e:'end',w:'start',n:'middle',s:'middle'}[s];
+ return `<g data-id="${id}"><circle cx="${x}" cy="${y}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${+x+dx}" y="${+y+dy}" text-anchor="${an}" font-family="Heebo,sans-serif" font-size="20" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--sea)" stroke-width="5">${stops[id][0]}</text></g>`}).join('');
+document.getElementById('map').innerHTML=svg;
+
+let last='';
+document.getElementById('days').innerHTML=days.map((d,i)=>{const h=d[0]!==last?`<li class="seg" style="--c:${C[d[0]]}" aria-hidden="true">${seg[d[0]]}</li>`:'';last=d[0];
+ return h+`<li tabindex="0" data-i="${i}" style="--c:${C[d[0]]}"><span class="d">${d[1]}</span><span class="p">${d[2]}</span><span class="n">${d[3]} לילות</span>${d[4]?`<span class="t">${d[4]}</span>`:''}</li>`}).join('').replace(/>1 לילות</g,'>לילה אחד<');
+const tot=days.reduce((s,d)=>s+d[3],0);
+const groups=[];days.forEach(d=>{const g=groups[groups.length-1];if(g&&g[0]===d[0])g[1]+=d[3];else groups.push([d[0],d[3]])});
+document.getElementById('bar').innerHTML=groups.map(g=>`<div style="--c:${C[g[0]]};width:${g[1]/tot*100}%">${g[1]}</div>`).join('');
+const hl=id=>{document.querySelectorAll('#map g[data-id] circle').forEach(c=>{const on=c.parentNode.dataset.id===id;c.setAttribute('r',on?12:7);c.setAttribute('fill',on?'var(--ver)':'var(--bg)')})};
+document.querySelectorAll('.days li[data-i]').forEach(li=>{const d=days[li.dataset.i];const f=()=>{document.querySelectorAll('.days li.on').forEach(x=>x.classList.remove('on'));li.classList.add('on');hl(d[5]||'shi')};li.addEventListener('click',f);li.addEventListener('focus',f)});
+
+// budget: [name, note, lowYen, highYen, source]
+const items=[
+ ["ואן, 24 ימים","¥19,800–23,800 ליום, מחיר בסיס",475200,571200,"ok"],
+ ["לינה בטוקיו, 9 לילות","מלון עסקים, חדר לשלושה או שני חדרים",180000,315000,"est"],
+ ["אוכל, 33 יום","¥4,000–6,000 לאדם ליום, הרבה מהמכולות",396000,594000,"est"],
+ ["אגרות כבישים","בערך 3,000 ק\"מ בכבישים מהירים",70000,100000,"est"],
+ ["דלק","בערך 3,000 ק\"מ",50000,75000,"est"],
+ ["מעבורת לילה עם הוואן","מיאזאקי → קובה, ואן ושלושה נוסעים",40000,80000,"est"],
+ ["חניונים ללילה","תחנות דרך בחינם, או חניוני קמפרים בתשלום",0,96000,"est"],
+ ["אונסנים ומקלחות","בערך ¥500–1,000 לאדם ליום בוואן",36000,72000,"est"],
+ ["חנייה בערים","אוסקה, קיוטו, פוקואוקה",16000,30000,"est"],
+ ["נריטה ↔ טוקיו","רכבת, הלוך וחזור, לשלושה",18000,20000,"est"],
+ ["כניסות ואטרקציות","מקדשים, טירות, מוזיאונים",90000,180000,"est"]];
+const max=Math.max(...items.map(x=>x[3]));
+const nf=n=>Math.round(n).toLocaleString('he-IL');
+const fxEl=document.getElementById('fx');
+const draw=()=>{const fx=parseFloat(fxEl.value)||0;
+ const lo=items.reduce((s,x)=>s+x[2],0),hi=items.reduce((s,x)=>s+x[3],0);
+ const r=n=>nf(Math.round(n/100)*100);
+ document.getElementById('pp').textContent=`₪${r(lo*fx/3)}–${r(hi*fx/3)}`;
+ document.getElementById('tot').textContent=`₪${r(lo*fx)}–${r(hi*fx)}`;
+ document.getElementById('rows').innerHTML=items.map(x=>`<li><span class="nm">${x[0]}<span class="tag ${x[4]}">${x[4]==='ok'?'מהאתר':'הערכה'}</span><small>${x[1]}</small></span><span class="tr"><i style="inset-inline-start:${x[2]/max*100}%;width:${Math.max((x[3]-x[2])/max*100,1.5)}%"></i></span><span class="v">₪${nf(x[2]*fx)}–${nf(x[3]*fx)}</span></li>`).join('');
+ try{localStorage.setItem('jp-fx',fxEl.value)}catch(e){}};
+try{const s=localStorage.getItem('jp-fx');if(s)fxEl.value=s}catch(e){}
+fxEl.addEventListener('input',draw);draw();
+
+const route=()=>{const b=location.hash==='#budget';document.getElementById('route').hidden=b;document.getElementById('budget').hidden=!b;
+ document.getElementById('nav-route').setAttribute('aria-current',b?'false':'page');document.getElementById('nav-budget').setAttribute('aria-current',b?'page':'false');window.scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
