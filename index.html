@@ -46,6 +46,13 @@ ol{list-style:none;margin:0;padding:0}
 .days .p{font-weight:600}
 .days .n{font:700 15px "Frank Ruhl Libre",Georgia,serif;color:var(--c)}
 .days .t{grid-column:2/4;font-size:14px;color:var(--mute)}
+.days li[data-i] .p::after{content:" ▾";color:var(--mute);font-size:13px}
+.days li[aria-expanded=true] .p::after{content:" ▴"}
+.more{grid-column:1/-1;display:grid;gap:2px;margin-top:8px;border-inline-start:3px solid var(--c);padding-inline-start:12px;cursor:default}
+.more .hint{font-size:13px;color:var(--mute)}
+.dy{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:0 10px;padding:6px 0;border-top:1px dashed var(--line)}
+.dy b{font-weight:600;font-size:14px;color:var(--c)}
+.dy small{grid-column:2;color:var(--mute);font-size:14px}
 .seg{font:600 14px Heebo,sans-serif;color:var(--c);padding:16px 12px 4px}
 .bar{display:flex;height:44px;border-radius:8px;overflow:hidden;margin-top:16px}
 .bar button{all:unset;box-sizing:border-box;background:var(--c);color:#fff;font:600 14px Heebo,sans-serif;display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;cursor:pointer;min-width:22px}
@@ -210,6 +217,7 @@ const days=[
  ["ret","29.3–31.3","מצומוטו",2,"",'mat'],
  ["ret","31.3–2.4","רזרבה",2,"גשם, עייפות, או מקום שלא רוצים לעזוב. ב-2.4 מחזירים את הוואן",'shi'],
  ["tok","2.4–4.4","טוקיו / ליד נריטה",2,"המראה ב-4.4"]];
+const det=[[["נחיתה בנריטה, רכבת לעיר, ערב בשינג'וקו", "מלון בטוקיו, עוד לא נבחר"], ["אסאקוסה ומקדש סנסו-ג'י, נהר סומידה, סקיי-טרי", "מלון בטוקיו, עוד לא נבחר"], ["שיבויה והצומת, הרג'וקו, מקדש מייג'י", "מלון בטוקיו, עוד לא נבחר"], ["אקיהברה, פארק אואנו ושוק אמיוקו", "מלון בטוקיו, עוד לא נבחר"], ["טיול יום: קמאקורה או ניקו", "מלון בטוקיו, עוד לא נבחר"], ["השוק החיצוני של צוקיג'י, גינזה, תצפית לילה על העיר", "מלון בטוקיו, עוד לא נבחר"], ["יום פתוח. קניות לוואן לפני היציאה", "מלון בטוקיו, עוד לא נבחר"]], [["איסוף הוואן בשינגאווה בבוקר, נסיעה לקוואגוצ'יקו, כשעתיים", "בוואן, המקום נקבע בדרך, ליד האגם"], ["פגודת צ'ורייטו מול ההר, סיבוב סביב האגם, אונסן", "בוואן, המקום נקבע בדרך"]], [["נסיעה לנארה, כ-5 שעות. פארק האיילים ומקדש טודאי-ג'י", "בוואן, המקום נקבע בדרך"]], [["נכנסים לאוסקה, הוואן בחניון מחוץ למרכז. ערב בדוטונבורי", "בוואן, חניון בתשלום"], ["טירת אוסקה, שוק קורומון, שינסקאי", "בוואן, חניון בתשלום"]], [["נסיעה להירושימה, כ-4 שעות. פארק השלום וכיפת האטום", "בוואן, המקום נקבע בדרך"]], [["בוקר במיאג'ימה, שער הטורי שעומד במים, ונסיעה לפוקואוקה", "בוואן, המקום נקבע בדרך"], ["פוקואוקה: מקדש קושידה, ובערב דוכני האוכל (יאטאי) ליד הנהר", "בוואן, המקום נקבע בדרך"]], [["נסיעה ליופואין: אגם קינרין והרחוב הראשי", "בוואן, המקום נקבע בדרך, ואונסן"], ["בפו: מעיינות \"הגיהינום\" ומרחץ חול חם", "בוואן, המקום נקבע בדרך, ואונסן"]], [["נסיעה דרומה, עצירה בערוץ טאקאצ'יהו", "בוואן, המקום נקבע בדרך"], ["חוף מיאזאקי, האי אאושימה, מקדש אודו על הצוק", "בוואן, המקום נקבע בדרך"]], [["בוקר פתוח, ובערב עולים למעבורת עם הוואן", "על המעבורת"]], [["יורדים בקובה בבוקר ונוסעים לקיוטו. ערב בגיון", "בוואן, המקום נקבע בדרך"], ["פושימי אינארי מוקדם בבוקר, קיומיזו-דרה", "בוואן, המקום נקבע בדרך"], ["אראשיאמה: יער הבמבוק והנהר", "בוואן, המקום נקבע בדרך"]], [["נסיעה לקנאזאווה, כ-3.5 שעות. רובע הגיישות היגאשי צ'איה", "בוואן, המקום נקבע בדרך"], ["גן קנרוקואן ושוק אומיצ'ו", "בוואן, המקום נקבע בדרך"]], [["שיראקאווה-גו ותצפית על הכפר. אפשר לעצור בטאקאיאמה", "בוואן, המקום נקבע בדרך"]], [["הליכה במגומה–צומאגו, כ-8 ק\"מ על דרך עתיקה", "בוואן, המקום נקבע בדרך"]], [["טירת מצומוטו, הטירה השחורה", "בוואן, המקום נקבע בדרך"], ["אזומינו וחוות הוואסאבי, או אגם סווה", "בוואן, המקום נקבע בדרך"]], [["יום פתוח: עוד יום במקום שאהבתם", "בוואן, המקום נקבע בדרך"], ["יום פתוח, מתקרבים לטוקיו", "בוואן, המקום נקבע בדרך"]], [["מחזירים את הוואן בשינגאווה, חוזרים לעיר", "מלון בטוקיו, עוד לא נבחר, או ליד נריטה"], ["יום אחרון: דובדבנים בשינג'וקו גיואן או באואנו, קניות", "מלון בטוקיו, עוד לא נבחר, או ליד נריטה"]]];
 const seg={tok:"טוקיו",out:"הלוך בוואן",fer:"מעבורת",ret:"חזור בוואן"};
 
 const honshu=[[141.4,41.4],[141.5,40.5],[142,39.5],[141.6,38.3],[141,37.8],[141,36.9],[140.6,36],[140.9,35.7],[140.4,35.2],[139.8,34.9],[139.8,35.4],[139.6,35.2],[139.1,35.1],[138.9,34.6],[138.7,35],[138.4,34.6],[137.3,34.6],[136.9,34.7],[136.9,34.3],[136.2,33.9],[135.8,33.5],[135.1,33.9],[135.2,34.6],[134.4,34.7],[133.5,34.5],[132.4,34.3],[131.9,33.95],[131,33.95],[131,34.4],[131.8,34.7],[132.6,35.4],[133.3,35.55],[134.4,35.6],[135.3,35.6],[135.8,35.7],[136,36],[136.4,36.4],[136.7,37],[136.8,37.4],[137.3,37.4],[136.9,36.8],[137.4,36.8],[138.2,37.1],[138.6,37.6],[139.4,38.2],[139.9,39],[139.9,39.9],[140,40.7],[140.6,41.2]];
@@ -233,15 +241,22 @@ svg+=used.map(id=>{const [x,y]=P(stops[id][1],stops[id][2]);const s=lblSide[id]|
  return `<g data-id="${id}"><circle cx="${x}" cy="${y}" r="7" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/><text x="${+x+dx}" y="${+y+dy}" text-anchor="${an}" font-family="Heebo,sans-serif" font-size="20" font-weight="600" fill="var(--ink)" paint-order="stroke" stroke="var(--sea)" stroke-width="5">${stops[id][0]}</text></g>`}).join('');
 document.getElementById('map').innerHTML=svg;
 
+const wd=['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
+const dayRows=(d,i)=>{const [a,b]=d[1].split('–')[0].split('.').map(Number);const st=new Date(2027,b-1,a);
+ return `<span class="hint">הצעה, לזרום איתה</span>`+det[i].map((x,j)=>{const t=new Date(st);t.setDate(st.getDate()+j);
+ return `<span class="dy"><b>${t.getDate()}.${t.getMonth()+1} · ${wd[t.getDay()]}</b><span>${x[0]}</span><small>לינה: ${x[1]}</small></span>`}).join('')};
 let last='',segN=0;
 document.getElementById('days').innerHTML=days.map((d,i)=>{const h=d[0]!==last?`<li class="seg" id="seg-${segN++}" style="--c:${C[d[0]]}">${seg[d[0]]}</li>`:'';last=d[0];
- return h+`<li tabindex="0" data-i="${i}" style="--c:${C[d[0]]}"><span class="d">${d[1]}</span><span class="p">${d[2]}</span><span class="n">${d[3]} לילות</span>${d[4]?`<span class="t">${d[4]}</span>`:''}</li>`}).join('').replace(/>1 לילות</g,'>לילה אחד<');
+ return h+`<li tabindex="0" data-i="${i}" style="--c:${C[d[0]]}"><span class="d">${d[1]}</span><span class="p">${d[2]}</span><span class="n">${d[3]} לילות</span>${d[4]?`<span class="t">${d[4]}</span>`:''}<span class="more" hidden>${dayRows(d,i)}</span></li>`}).join('').replace(/>1 לילות</g,'>לילה אחד<');
 const tot=days.reduce((s,d)=>s+d[3],0);
 const groups=[];days.forEach(d=>{const g=groups[groups.length-1];if(g&&g[0]===d[0])g[1]+=d[3];else groups.push([d[0],d[3]])});
 document.getElementById('bar').innerHTML=groups.map((g,i)=>`<button type="button" data-g="${i}" style="--c:${C[g[0]]};width:${g[1]/tot*100}%" title="${seg[g[0]]}, ${g[1]} לילות" aria-label="${seg[g[0]]}, ${g[1]} לילות">${g[1]}</button>`).join('');
 document.getElementById('bar').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const h=document.getElementById('seg-'+b.dataset.g);h.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});const li=h.nextElementSibling;if(li)li.focus({preventScroll:true})});
 const hl=id=>{document.querySelectorAll('#map g[data-id] circle').forEach(c=>{const on=c.parentNode.dataset.id===id;c.setAttribute('r',on?12:7);c.setAttribute('fill',on?'var(--ver)':'var(--bg)')})};
-document.querySelectorAll('.days li[data-i]').forEach(li=>{const d=days[li.dataset.i];const f=()=>{document.querySelectorAll('.days li.on').forEach(x=>x.classList.remove('on'));li.classList.add('on');hl(d[5]||'shi')};li.addEventListener('click',f);li.addEventListener('focus',f)});
+document.querySelectorAll('.days li[data-i]').forEach(li=>{const d=days[li.dataset.i];li.setAttribute('aria-expanded','false');li.setAttribute('role','button');
+ const f=()=>{document.querySelectorAll('.days li.on').forEach(x=>x.classList.remove('on'));li.classList.add('on');hl(d[5]||'shi')};
+ const t=()=>{const m=li.querySelector('.more');const o=m.hidden;m.hidden=!o;li.setAttribute('aria-expanded',String(o));f()};
+ li.addEventListener('click',e=>{if(e.target.closest('.more'))return;t()});li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}});li.addEventListener('focus',f)});
 
 // budget: [name, note, lowYen, highYen, source]
 const items=[
