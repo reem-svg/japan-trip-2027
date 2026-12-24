@@ -78,6 +78,9 @@ ol{list-style:none;margin:0;padding:0}
 .fl .stop span{grid-column:2;color:var(--mute);font-size:14px}
 @media(max-width:480px){nav{gap:0}nav b{font-size:16px}nav a{padding:10px}}
 .bags{margin-top:36px}
+.vb{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:999px;background:var(--ind);color:#fff;font-weight:600;text-decoration:none}
+.vb:focus-visible{outline:3px solid var(--ver);outline-offset:2px}
+#rental .fl ul li{display:list-item;border:0;padding:4px 0}
 /* budget */
 .big{display:flex;gap:32px;flex-wrap:wrap;align-items:end}
 .big strong{font:700 clamp(40px,7vw,72px)/1 "Frank Ruhl Libre",Georgia,serif;color:var(--ind)}
@@ -122,7 +125,7 @@ footer{color:var(--mute);font-size:14px}
 </style>
 </head>
 <body>
-<nav aria-label="עמודים"><b>יפן · מרץ 2027</b><a href="#route" id="nav-route">המסלול</a><a href="#flights">טיסות</a><a href="#budget" id="nav-budget">תקציב</a></nav>
+<nav aria-label="עמודים"><b>יפן · מרץ 2027</b><a href="#route" id="nav-route">המסלול</a><a href="#flights">טיסות</a><a href="#rental">הוואן</a><a href="#budget" id="nav-budget">תקציב</a></nav>
 
 <main id="route">
 <section class="hero" aria-label="פתיחה">
@@ -204,6 +207,26 @@ footer{color:var(--mute);font-size:14px}
   <p style="color:var(--mute);font-size:14px;margin:14px 0 0">אותו דבר בהלוך ובחזור. כל השעות לפי השעון המקומי, והטרמינלים יכולים להשתנות.</p>
  </div>
 </div></section>
+<section class="band" id="rental" style="padding-top:0"><div class="wrap">
+ <h2>הוואן</h2>
+ <p style="color:var(--mute);margin:0 0 4px">Sunny, הוזמן ואושר.</p>
+ <div class="fl">
+  <div><h3>איסוף והחזרה</h3><ol>
+   <li><time>11:00</time><span>אוספים ביום שלישי, 9.3<small>5 דקות הליכה מתחנת Tamachi, לא מתחנת שינגאווה</small></span></li>
+   <li><time>18:00</time><span>מחזירים עד יום שישי, 2.4<small>באותו סניף, אחרי תדלוק בדיזל ופינוי האשפה</small></span></li>
+  </ol>
+  <p style="margin:14px 0 0"><a href="https://www.google.com/maps/search/?api=1&amp;query=4-3-11+Shiba+Minato-ku+Tokyo" target="_blank" rel="noopener" style="color:var(--ind)">הסניף במפה</a></p></div>
+  <div><h3>מה מציגים באיסוף</h3>
+  <ul>
+   <li>דרכון מקורי</li>
+   <li>רישיון נהיגה ישראלי מקורי, לכל מי שנוהג</li>
+   <li>רישיון בינלאומי לפי אמנת ז'נבה 1949, לכל מי שנוהג</li>
+   <li>מייל האישור עם פירוט התשלום</li>
+  </ul>
+  <p style="margin:16px 0 0"><a class="vb" href="https://mail.google.com/mail/u/0/#all/1a2a88d1f2a5ba15" target="_blank" rel="noopener">מייל האישור של הוואן</a></p>
+  <p style="color:var(--mute);font-size:14px;margin:10px 0 0">נפתח רק בג'ימייל של ראם.</p></div>
+ </div>
+</div></section>
 <section class="band cut"><div class="wrap">
  <h2>מה ירד, ומה אפשר להוריד</h2>
  <ul>
@@ -218,7 +241,7 @@ footer{color:var(--mute);font-size:14px}
 <main id="budget" hidden>
 <section class="band"><div class="wrap">
  <h1>כמה זה יעלה לכל אחד</h1>
- <p style="color:var(--mute);margin:10px 0 24px">הערכה גסה לכל הטיול חוץ מהטיסות, מחולקת לשלושה. רק מחיר הוואן נלקח מאתר ההשכרה. כל השאר הם סדרי גודל שעוד צריך לבדוק.</p>
+ <p style="color:var(--mute);margin:10px 0 24px">הערכה גסה לכל הטיול חוץ מהטיסות, מחולקת לשלושה. הוואן כבר הוזמן, והמחיר שלו סופי. מחיר המעבורת נלקח מאתרי החברות. כל השאר הם סדרי גודל שעוד צריך לבדוק.</p>
  <div class="big">
   <div><span>לאדם, בערך</span><strong id="pp"></strong></div>
  </div>
@@ -227,11 +250,11 @@ footer{color:var(--mute);font-size:14px}
 <section class="band" style="padding-top:0"><div class="wrap">
  <h2>לפי סעיף, לשלושתכם</h2>
  <ol class="rows" id="rows"></ol>
- <p style="color:var(--mute);font-size:14px;margin-top:16px"><span class="tag ok">מאתר החברה</span> מחיר שנקרא באתר של החברה עצמה. <span class="tag est">הערכה</span> סדר גודל שלא נבדק. הפס מראה את הטווח מהזול ליקר.</p>
+ <p style="color:var(--mute);font-size:14px;margin-top:16px"><span class="tag ok">הוזמן</span> מחיר סופי. <span class="tag ok">מאתר החברה</span> מחיר שנקרא באתר של החברה עצמה. <span class="tag est">הערכה</span> סדר גודל שלא נבדק. הפס מראה את הטווח מהזול ליקר.</p>
  <h2 style="margin-top:32px">עוד לא בחשבון</h2>
  <ul>
-  <li>ביטוח לוואן, צמיגי חורף (מותקנים אוטומטית עד אפריל, בתוספת) וכרטיס ETC לכבישי האגרה. צריך לבקש מחיר מחברת ההשכרה.</li>
-  <li>ביטול הזמנה של הוואן: 30% מהמחיר לא חוזרים מהרגע שההזמנה מאושרת.</li>
+  <li>עמלה של 10% על כבישי האגרה, כי משלמים אותם עם כרטיס ETC ששכרנו עם הוואן.</li>
+  <li>ביטול הוואן: 30% מהמחיר עד 30 יום לפני האיסוף, ואחר כך יותר.</li>
   <li>הטיסות: כבר שולמו, בערך $1,182 לאדם.</li>
   <li>ביטוח נסיעות.</li>
  </ul>
@@ -309,7 +332,7 @@ document.querySelectorAll('.days li[data-i]').forEach(li=>{const d=days[li.datas
 
 // budget: [name, note, lowYen, highYen, source]
 const items=[
- ["ואן, 24 ימים","¥19,800–23,800 ליום, מחיר בסיס",475200,571200,"ok"],
+ ["ואן, 24 ימים","Sunny, ‎¥622,320 כולל ביטוח, צמיגי חורף, שמיכות וציוד. שולמה מקדמה, היתרה באיסוף",622320,622320,"done"],
  ["לינה בטוקיו, 9 לילות","מלון עסקים, חדר לשלושה או שני חדרים",180000,315000,"est"],
  ["אוכל, 33 יום","¥4,000–6,000 לאדם ליום, הרבה מהמכולות",396000,594000,"est"],
  ["אגרות כבישים","בערך 3,000 ק\"מ בכבישים מהירים",70000,100000,"est"],
@@ -328,12 +351,12 @@ const draw=()=>{const fx=parseFloat(fxEl.value)||0;
  const r=n=>nf(Math.round(n/100)*100);
  document.getElementById('pp').textContent=`₪${r(lo*fx/3)}–${r(hi*fx/3)}`;
  
- document.getElementById('rows').innerHTML=items.map(x=>`<li><span class="nm">${x[0]}<span class="tag ${x[4]}">${x[4]==='ok'?'מאתר החברה':'הערכה'}</span><small>${x[1]}</small></span><span class="tr"><i style="inset-inline-start:${x[2]/max*100}%;width:${Math.max((x[3]-x[2])/max*100,1.5)}%"></i></span><span class="v">₪${nf(x[2]*fx)}–${nf(x[3]*fx)}</span></li>`).join('');
+ document.getElementById('rows').innerHTML=items.map(x=>`<li><span class="nm">${x[0]}<span class="tag ${x[4]==='est'?'est':'ok'}">${{ok:'מאתר החברה',done:'הוזמן',est:'הערכה'}[x[4]]}</span><small>${x[1]}</small></span><span class="tr"><i style="inset-inline-start:${x[4]==='done'?0:x[2]/max*100}%;width:${x[4]==='done'?100:Math.max((x[3]-x[2])/max*100,1.5)}%"></i></span><span class="v">₪${nf(x[2]*fx)}${x[3]>x[2]?'–'+nf(x[3]*fx):''}</span></li>`).join('');
  try{localStorage.setItem('jp-fx',fxEl.value)}catch(e){}};
 try{const s=localStorage.getItem('jp-fx');if(s)fxEl.value=s}catch(e){}
 fxEl.addEventListener('input',draw);draw();
 
-const route=()=>{const b=location.hash==='#budget',an=['#plan','#flights'].includes(location.hash);if(an&&!document.getElementById('route').hidden)return;document.getElementById('route').hidden=b;document.getElementById('budget').hidden=!b;
+const route=()=>{const b=location.hash==='#budget',an=['#plan','#flights','#rental'].includes(location.hash);if(an&&!document.getElementById('route').hidden)return;document.getElementById('route').hidden=b;document.getElementById('budget').hidden=!b;
  document.getElementById('nav-route').setAttribute('aria-current',b?'false':'page');document.getElementById('nav-budget').setAttribute('aria-current',b?'page':'false');if(an)document.querySelector(location.hash).scrollIntoView();else window.scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 document.getElementById('stars').innerHTML=Array.from({length:40},(_,i)=>`<circle cx="${(i*197)%1200}" cy="${(i*53)%170}" r="${i%5?0.9:1.6}" opacity="${.4+(i%4)*.15}"/>`).join('');
